@@ -1,0 +1,38 @@
+[
+  {
+    "id": "arabika-gayo-signature",
+    "name": "Arabika Gayo Signature",
+    "category": "Kopi",
+    "price": 85000,
+    "stock": 12,
+    "featured": true,
+    "description": "Biji kopi arabika pilihan dengan aroma buah tropis, karamel, dan sentuhan gula aren yang lembut."
+  },
+  {
+    "id": "robusta-temanggung",
+    "name": "Robusta Temanggung",
+    "category": "Kopi",
+    "price": 65000,
+    "stock": 4,
+    "featured": false,
+    "description": "Kopi robusta berkarakter pekat dengan aroma cokelat hitam, cocok untuk kopi susu dan espresso blend."
+  },
+  {
+    "id": "paket-seduh-rumahan",
+    "name": "Paket Seduh Rumahan",
+    "category": "Bundling",
+    "price": 125000,
+    "stock": 0,
+    "featured": false,
+    "description": "Paket lengkap berisi 250 gram kopi sangrai, kertas filter V60, dan kartu panduan seduh manual."
+  },
+  {
+    "id": "cold-brew-aren",
+    "name": "Cold Brew Aren",
+    "category": "Kopi",
+    "price": 22000,
+    "stock": 18,
+    "featured": false,
+    "description": "Seduhan kopi dingin selama 16 jam yang dipadukan dengan manis alami gula aren asli."
+  }
+]
