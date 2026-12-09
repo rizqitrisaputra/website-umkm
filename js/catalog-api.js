@@ -9,7 +9,7 @@ const tombolFilter = document.querySelectorAll("[data-filter]");
 let products = [];
 let activeCategory = "Semua";
 
-console.log("Target DOM P13 ditemukan:", {
+console.log("Target DOM P13-P14 ditemukan:", {
   catalogStatus,
   produkGrid,
   produkRingkasan,
@@ -45,70 +45,84 @@ function setStatus(state, message) {
 }
 
 function createProductCard(product) {
-  const card = document.createElement("article");
-  card.classList.add("js-product-card");
+  const col = document.createElement("article");
+  col.className = "col-md-6 col-lg-4";
+
+  const card = document.createElement("div");
+  card.className = "card js-product-card h-100 shadow-sm";
+
+  const cardBody = document.createElement("div");
+  cardBody.className = "card-body d-flex flex-column";
 
   if (product.featured) {
     const badgeFeatured = document.createElement("span");
-    badgeFeatured.classList.add("badge-featured");
-    badgeFeatured.textContent = "⭐ Unggulan";
-    card.append(badgeFeatured);
+    badgeFeatured.className = "badge text-bg-warning align-self-start mb-2";
+    badgeFeatured.innerHTML = '<i class="bi bi-star-fill me-1" aria-hidden="true"></i>Unggulan';
+    cardBody.append(badgeFeatured);
   }
 
   const title = document.createElement("h3");
+  title.className = "h5 card-title";
   title.textContent = product.name;
 
   const category = document.createElement("p");
-  category.classList.add("category-text");
+  category.className = "category-text mb-2";
   category.textContent = `Kategori: ${product.category}`;
 
   const desc = document.createElement("p");
-  desc.classList.add("product-desc");
+  desc.className = "product-desc card-text";
   desc.textContent = product.description || "";
 
   const price = document.createElement("p");
-  price.classList.add("price");
+  price.className = "price mb-2";
   price.textContent = formatRupiah(product.price);
 
   const stock = document.createElement("span");
   const status = statusStok(product.stock);
-  stock.classList.add("stock-badge");
+  stock.className = "badge stock-badge align-self-start mb-3";
   if (status.className) {
     stock.classList.add(status.className);
   }
   stock.textContent = status.label;
 
   const cardActions = document.createElement("div");
-  cardActions.classList.add("card-actions");
+  cardActions.className = "card-actions mt-auto pt-2 d-flex flex-wrap gap-2";
 
   const linkTanya = document.createElement("a");
-  linkTanya.classList.add("button");
+  linkTanya.className = "btn btn-primary btn-sm";
   linkTanya.href = "kontak.html";
-  linkTanya.textContent = "Tanya produk";
+  linkTanya.innerHTML = '<i class="bi bi-chat-dots me-1" aria-hidden="true"></i>Tanya produk';
   cardActions.append(linkTanya);
 
   const removeButton = document.createElement("button");
   removeButton.type = "button";
   removeButton.textContent = "Sembunyikan";
-  removeButton.classList.add("ghost-button");
+  removeButton.className = "btn btn-outline-secondary btn-sm";
   removeButton.addEventListener("click", () => {
-    card.remove();
+    col.remove();
     console.log(`Elemen kartu ${product.name} disembunyikan dari DOM.`);
   });
   cardActions.append(removeButton);
 
-  card.append(title, category, desc, price, stock, cardActions);
-  return card;
+  cardBody.append(title, category, desc, price, stock, cardActions);
+  card.append(cardBody);
+  col.append(card);
+  return col;
 }
 
 function createEmptyState(category) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "col-12";
+
   const empty = document.createElement("p");
-  empty.classList.add("empty-state");
+  empty.className = "empty-state mb-0";
   empty.textContent =
     category === "Semua"
       ? "Belum ada produk pada data JSON."
       : `Belum ada produk pada kategori "${category}".`;
-  return empty;
+
+  wrapper.append(empty);
+  return wrapper;
 }
 
 function renderProducts(items) {

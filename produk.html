@@ -4,8 +4,15 @@
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Produk Kopi Nusa - Website UMKM</title>
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    />
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+        rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/style.css"/>
-    <script type="module" src="js/catalog-api.js"></script>
 </head>
 
 <body>
@@ -31,12 +38,26 @@
         </div>
     </header>
 
-    <main id="konten" class="page">
-        <h1>Produk Kopi Nusa</h1>
-        <p>Pilih produk sesuai kebutuhan seduh harian, kebutuhan kantor, atau paket hadiah.</p>
+    <main id="konten" class="page container py-5">
+        <section class="row align-items-center g-4 mb-5" aria-labelledby="page-produk-title">
+            <div class="col-md-7">
+                <p class="eyebrow text-uppercase fw-bold mb-1">Katalog UMKM</p>
+                <h1 id="page-produk-title" class="mb-2">Produk Kopi Nusa</h1>
+                <p class="mb-0">Pilih produk sesuai kebutuhan seduh harian, kebutuhan kantor, atau paket hadiah.</p>
+            </div>
+            <div class="col-md-5">
+                <div class="p-4 rounded-4 bg-white border shadow-sm">
+                    <div class="d-flex align-items-center gap-2 mb-1">
+                        <i class="bi bi-cup-hot-fill text-warning" aria-hidden="true"></i>
+                        <strong>Sangrai Segar Pekalongan</strong>
+                    </div>
+                    <p class="mb-0 small text-muted">Tersedia kemasan biji utuh maupun bubuk giling sesuai metode seduh pilihan Anda.</p>
+                </div>
+            </div>
+        </section>
 
-        <section class="product-section" aria-labelledby="produk-title">
-            <div class="section-heading">
+        <section class="product-section mb-5" aria-labelledby="produk-title">
+            <div class="section-heading mb-3">
                 <h2 id="produk-title">Katalog Produk Dinamis</h2>
                 <p id="catalog-status" class="catalog-status" aria-live="polite">Produk belum dimuat.</p>
                 <p id="produk-ringkasan">Menunggu data produk.</p>
@@ -50,36 +71,40 @@
                 <button type="button" class="filter-button" data-filter="Makanan">Makanan</button>
             </div>
 
-            <div id="produk-dinamis" class="js-product-grid" aria-live="polite"></div>
+            <div id="produk-dinamis" class="js-product-grid row g-4" aria-live="polite"></div>
         </section>
 
-        <section aria-labelledby="kategori-title">
-            <h2 id="kategori-title">Kategori Produk</h2>
-            <ul>
-                <li>Paket seduh rumahan</li>
-                <li>Paket kantor mingguan</li>
-                <li>Paket tester untuk pelanggan baru</li>
-            </ul>
+        <section class="row g-4 my-5 align-items-start" aria-labelledby="kategori-title">
+            <div class="col-md-5">
+                <div class="p-4 rounded-4 bg-white border shadow-sm h-100">
+                    <h2 id="kategori-title" class="h4">Kategori Produk</h2>
+                    <ul class="mb-0">
+                        <li>Paket seduh rumahan</li>
+                        <li>Paket kantor mingguan</li>
+                        <li>Paket tester untuk pelanggan baru</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-7" aria-labelledby="produk-baru-title">
+                <h2 id="produk-baru-title" class="h4">Sorotan Produk Baru</h2>
+                <figure class="media-card mb-0">
+                    <img 
+                        src="assets/images/blend.jpeg" 
+                        width="640"
+                        height="360"
+                        loading="lazy"
+                        alt="Biji kopi sangrai kemasan Kopi Nusa Blend siap seduh" 
+                    />
+                    <figcaption>Kopi Nusa Blend: Biji kopi sangrai khas dengan cita rasa seimbang, tersedia dalam kemasan 200 gram seharga Rp35.000.</figcaption>
+                </figure>
+            </div>
         </section>
 
-        <section aria-labelledby="produk-baru-title">
-            <h2 id="produk-baru-title">Sorotan Produk Baru</h2>
-            <figure class="media-card">
-                <img 
-                    src="assets/images/bijikopi.jpg" 
-                    width="640"
-                    height="360"
-                    loading="lazy"
-                    alt="Biji kopi sangrai kemasan Kopi Nusa Blend siap seduh" 
-                />
-                <figcaption>Kopi Nusa Blend: Biji kopi sangrai khas dengan cita rasa seimbang, tersedia dalam kemasan 200 gram seharga Rp35.000.</figcaption>
-            </figure>
-        </section>
-
-        <section aria-labelledby="harga-title">
+        <section class="my-5" aria-labelledby="harga-title">
             <h2 id="harga-title">Daftar Harga</h2>
-            <div class="table-scroll" role="region" aria-labelledby="daftar-harga-caption" tabindex="0">
-                <table>
+            <div class="table-scroll table-responsive" role="region" aria-labelledby="daftar-harga-caption" tabindex="0">
+                <table class="table align-middle">
                     <caption id="daftar-harga-caption">Daftar harga produk Kopi Nusa</caption>
                     <thead>
                         <tr>
@@ -109,41 +134,130 @@
             </div> 
         </section>
 
-        <section aria-labelledby="produk-pilihan-title">
-            <h2 id="produk-pilihan-title">Produk Pilihan (Statis)</h2>
-            <div class="product-grid">
-                <article class="product-card">
-                    <span class="product-badge">Terlaris</span>
-                    <h3>Kopi Tubruk Signature</h3>
-                    <p>Karakter cokelat dan kacang dengan body yang kuat.</p>
-                    <p class="price">Rp45.000</p>
-                    <div class="card-actions">
-                        <a class="button" href="kontak.html">Tanya produk</a>
-                        <a href="#harga-title">Lihat tabel harga</a>
+        <section class="my-5" aria-labelledby="produk-pilihan-title">
+            <h2 id="produk-pilihan-title" class="mb-3">Produk Pilihan (Statis)</h2>
+            <div class="row g-4">
+                <article class="col-md-6 col-lg-4">
+                    <div class="card product-card h-100 shadow-sm">
+                        <div class="card-body d-flex flex-column gap-2">
+                            <span class="badge text-bg-warning align-self-start">Terlaris</span>
+                            <h3 class="h5 card-title mb-0">Kopi Tubruk Signature</h3>
+                            <p class="card-text">Karakter cokelat dan kacang dengan body yang kuat.</p>
+                            <p class="price mb-3">Rp45.000</p>
+                            <div class="card-actions mt-auto">
+                                <a class="btn btn-primary" href="kontak.html">Tanya produk</a>
+                                <a class="btn btn-outline-secondary" href="#harga-title">Lihat tabel harga</a>
+                            </div>
+                        </div>
                     </div>
                 </article>
 
-                <article class="product-card">
-                    <span class="product-badge">Segar</span>
-                    <h3>Cold Brew Aren</h3>
-                    <p>Kopi dingin dengan rasa ringan dan manis aren seimbang.</p>
-                    <p class="price">Rp22.000</p>
-                    <div class="card-actions">
-                        <a class="button" href="kontak.html">Tanya produk</a>
-                        <a href="#harga-title">Lihat tabel harga</a>
+                <article class="col-md-6 col-lg-4">
+                    <div class="card product-card h-100 shadow-sm">
+                        <div class="card-body d-flex flex-column gap-2">
+                            <span class="badge text-bg-info align-self-start">Segar</span>
+                            <h3 class="h5 card-title mb-0">Cold Brew Aren</h3>
+                            <p class="card-text">Kopi dingin dengan rasa ringan dan manis aren seimbang.</p>
+                            <p class="price mb-3">Rp22.000</p>
+                            <div class="card-actions mt-auto">
+                                <a class="btn btn-primary" href="kontak.html">Tanya produk</a>
+                                <a class="btn btn-outline-secondary" href="#harga-title">Lihat tabel harga</a>
+                            </div>
+                        </div>
                     </div>
                 </article>
 
-                <article class="product-card">
-                    <span class="product-badge">Hemat</span>
-                    <h3>Paket Seduh Rumahan</h3>
-                    <p>Kopi 250 gram, filter, dan panduan seduh untuk pemula.</p>
-                    <p class="price">Rp75.000</p>
-                    <div class="card-actions">
-                        <a class="button" href="kontak.html">Tanya produk</a>
-                        <a href="#harga-title">Lihat tabel harga</a>
+                <article class="col-md-6 col-lg-4">
+                    <div class="card product-card h-100 shadow-sm">
+                        <div class="card-body d-flex flex-column gap-2">
+                            <span class="badge text-bg-success align-self-start">Hemat</span>
+                            <h3 class="h5 card-title mb-0">Paket Seduh Rumahan</h3>
+                            <p class="card-text">Kopi 250 gram, filter, dan panduan seduh untuk pemula.</p>
+                            <p class="price mb-3">Rp75.000</p>
+                            <div class="card-actions mt-auto">
+                                <a class="btn btn-primary" href="kontak.html">Tanya produk</a>
+                                <a class="btn btn-outline-secondary" href="#harga-title">Lihat tabel harga</a>
+                            </div>
+                        </div>
                     </div>
                 </article>
+            </div>
+        </section>
+
+        <section class="my-5" aria-labelledby="faq-title">
+            <h2 id="faq-title" class="mb-3">FAQ Produk</h2>
+            <div class="accordion" id="faqProduk">
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button
+                            class="accordion-button"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#faq-pesan"
+                            aria-expanded="true"
+                            aria-controls="faq-pesan"
+                        >
+                            Bagaimana cara memesan produk Kopi Nusa?
+                        </button>
+                    </h3>
+                    <div
+                        id="faq-pesan"
+                        class="accordion-collapse collapse show"
+                        data-bs-parent="#faqProduk"
+                    >
+                        <div class="accordion-body">
+                            Pesanan dapat dikirim melalui formulir di halaman <a href="kontak.html">Kontak</a> atau menghubungi WhatsApp admin. Admin akan mengonfirmasi ketersediaan stok dan total pembayaran.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button
+                            class="accordion-button collapsed"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#faq-giling"
+                            aria-expanded="false"
+                            aria-controls="faq-giling"
+                        >
+                            Apakah biji kopi bisa dipesan dalam bentuk bubuk?
+                        </button>
+                    </h3>
+                    <div
+                        id="faq-giling"
+                        class="accordion-collapse collapse"
+                        data-bs-parent="#faqProduk"
+                    >
+                        <div class="accordion-body">
+                            Bisa. Cantumkan pilihan ukuran gilingan (halus untuk tubruk/espresso, sedang untuk V60/drip, atau kasar untuk French press/cold brew) pada catatan pesanan Anda.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button
+                            class="accordion-button collapsed"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#faq-kirim"
+                            aria-expanded="false"
+                            aria-controls="faq-kirim"
+                        >
+                            Apakah melayani pengiriman ke luar Kota Pekalongan?
+                        </button>
+                    </h3>
+                    <div
+                        id="faq-kirim"
+                        class="accordion-collapse collapse"
+                        data-bs-parent="#faqProduk"
+                    >
+                        <div class="accordion-body">
+                            Ya, produk biji sangrai dan paket seduh rumahan dikemas menggunakan katup udara (one-way valve) sehingga aman dikirim ke seluruh wilayah Pulau Jawa dan luar pulau.
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
@@ -151,5 +265,11 @@
     <footer class="site-footer">
         <p>&copy; 2026 Kopi Nusa. Seluruh hak cipta dilindungi.</p>
     </footer>
+
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        defer
+    ></script>
+    <script type="module" src="js/catalog-api.js"></script>
 </body>
 </html>
